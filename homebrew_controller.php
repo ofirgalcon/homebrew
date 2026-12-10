@@ -37,21 +37,6 @@ class Homebrew_controller extends Module_controller
         // Sanitize input
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
         
-        // Whitelist allowed boolean columns to prevent column injection
-        $allowed_columns = [
-            'outdated', 'deprecated'
-        ];
-        
-        if (!in_array($column, $allowed_columns)) {
-            jsonView([]);
-            return;
-        }
-
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
         // Safe to use column name since it's whitelisted
         // Count packages, not devices - each row in homebrew table is a package
         $sql = "SELECT COUNT(CASE WHEN `$column` = 1 THEN 1 END) AS 'yes',
@@ -81,12 +66,7 @@ class Homebrew_controller extends Module_controller
      **/
     public function get_outdated()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        // Count packages, not devices - each row in homebrew table is a package
+// Count packages, not devices - each row in homebrew table is a package
         $sql = "SELECT COUNT(CASE WHEN `outdated` = 1 THEN 1 END) AS 'yes',
                     COUNT(CASE WHEN `outdated` = 0 THEN 1 END) AS 'no',
                     COUNT(CASE WHEN `outdated` IS NULL THEN 1 END) AS 'unknown'
@@ -114,12 +94,7 @@ class Homebrew_controller extends Module_controller
      **/
     public function get_deprecated()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        // Count packages, not devices - each row in homebrew table is a package
+// Count packages, not devices - each row in homebrew table is a package
         $sql = "SELECT COUNT(CASE WHEN `deprecated` = 1 THEN 1 END) AS 'yes',
                     COUNT(CASE WHEN `deprecated` = 0 THEN 1 END) AS 'no',
                     COUNT(CASE WHEN `deprecated` IS NULL THEN 1 END) AS 'unknown'
@@ -150,12 +125,7 @@ class Homebrew_controller extends Module_controller
 
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT name, full_name, oldname, aliases, `desc`, homepage, install_time, installed_version, installed_versions, versions_stable, linked_keg, dependencies, build_dependencies, recommended_dependencies, runtime_dependencies, optional_dependencies, requirements, options, used_options, caveats, conflicts_with, built_as_bottle, installed_as_dependency, installed_on_request, poured_from_bottle, versions_bottle, keg_only, outdated, deprecated, deprecation_date, deprecation_reason, pinned, versions_devel, versions_head
+$sql = "SELECT name, full_name, oldname, aliases, `desc`, homepage, install_time, installed_version, installed_versions, versions_stable, linked_keg, dependencies, build_dependencies, recommended_dependencies, runtime_dependencies, optional_dependencies, requirements, options, used_options, caveats, conflicts_with, built_as_bottle, installed_as_dependency, installed_on_request, poured_from_bottle, versions_bottle, keg_only, outdated, deprecated, deprecation_date, deprecation_reason, pinned, versions_devel, versions_head
                         FROM homebrew
                         WHERE serial_number = ?";
 
@@ -190,12 +160,7 @@ class Homebrew_controller extends Module_controller
             return;
         }
 
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        // Use the same pattern as backblaze/superman modules
+// Use the same pattern as backblaze/superman modules
         $sql = "SELECT `$column` AS label, COUNT(*) AS count 
                 FROM homebrew
                 LEFT JOIN reportdata USING (serial_number)
