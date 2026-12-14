@@ -661,9 +661,6 @@ def main():
         brew = shutil.which("brew")
         if not brew:
             # Create empty plist if Homebrew is not installed
-            cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
-            if not os.path.exists(cachedir):
-                os.makedirs(cachedir)
             output_plist = os.path.join(cachedir, 'homebrew.plist')
             try:
                 with open(output_plist, 'wb') as f:
@@ -677,9 +674,6 @@ def main():
         brew = os.path.abspath(brew)
 
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
-    # Create cache dir if it does not exist
-    if not os.path.exists(cachedir):
-        os.makedirs(cachedir)
 
     result = []
 
