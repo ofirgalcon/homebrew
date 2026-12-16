@@ -60,7 +60,7 @@ var formatHomebrewOutdated = function(colNumber, row) {
     } else if (colvar === '0') {
         col.html('<span class="label label-success">' + i18n.t('no') + '</span>');
     } else {
-        col.html('<span class="label label-default">' + i18n.t('unknown') + '</span>');
+        col.text(i18n.t('unknown'));
     }
 }
 
@@ -76,7 +76,7 @@ var formatHomebrewDeprecated = function(colNumber, row) {
     } else if (colvar === '0') {
         col.html('<span class="label label-success">' + i18n.t('no') + '</span>');
     } else {
-        col.html('<span class="label label-default">' + i18n.t('unknown') + '</span>');
+        col.text(i18n.t('unknown'));
     }
 }
 
@@ -92,7 +92,7 @@ var formatHomebrewPlain = function(colNumber, row) {
     } else if (colvar === '0') {
         col.html(i18n.t('no'));
     } else {
-        col.html(i18n.t('unknown'));
+        col.text(i18n.t('unknown'));
     }
 }
 
