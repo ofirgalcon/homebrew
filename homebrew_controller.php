@@ -146,21 +146,6 @@ $sql = "SELECT name, full_name, oldname, aliases, `desc`, homepage, install_time
         // Sanitize input
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
         
-        // Whitelist allowed columns to prevent column injection
-        $allowed_columns = [
-            'name', 'full_name', 'oldname', 'aliases', 'desc', 'homepage', 
-            'installed_version', 'versions_stable', 'linked_keg', 'dependencies',
-            'build_dependencies', 'recommended_dependencies', 'runtime_dependencies',
-            'optional_dependencies', 'requirements', 'options', 'used_options',
-            'caveats', 'conflicts_with', 'deprecation_date', 'deprecation_reason'
-        ];
-        
-        if (empty($column) || !in_array($column, $allowed_columns)) {
-            jsonView([]);
-            return;
-        }
-
-// Use the same pattern as backblaze/superman modules
         $sql = "SELECT `$column` AS label, COUNT(*) AS count 
                 FROM homebrew
                 LEFT JOIN reportdata USING (serial_number)
